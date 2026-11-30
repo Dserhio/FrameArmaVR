@@ -7,7 +7,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 find_package(OpenXR REQUIRED)
 
-add_executable(framearma_probe WIN32 src/main.cpp)
+add_executable(framearma_probe src/main.cpp)
 target_link_libraries(framearma_probe PRIVATE OpenXR::openxr_loader)
 target_compile_definitions(framearma_probe PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
 if(MSVC)
