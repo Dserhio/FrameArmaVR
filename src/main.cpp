@@ -214,10 +214,22 @@ int main() {
                   << systemProperties.graphicsProperties.maxSwapchainImageHeight << "\n";
     }
 
+    // OpenXR extension entry points must be loaded through xrGetInstanceProcAddr.
+    PFN_xrVoidFunction graphicsRequirementsProc = nullptr;
+    result = xrGetInstanceProcAddr(
+        instance, "xrGetD3D11GraphicsRequirementsKHR", &graphicsRequirementsProc);
+    if (XR_FAILED(result) || graphicsRequirementsProc == nullptr) {
+        printResult("Load xrGetD3D11GraphicsRequirementsKHR", result);
+        xrDestroyInstance(instance);
+        return 7;
+    }
+    const auto getD3D11GraphicsRequirements =
+        reinterpret_cast<PFN_xrGetD3D11GraphicsRequirementsKHR>(graphicsRequirementsProc);
+
     XrGraphicsRequirementsD3D11KHR graphicsRequirements{
         XR_TYPE_GRAPHICS_REQUIREMENTS_D3D11_KHR
     };
-    result = xrGetD3D11GraphicsRequirementsKHR(instance, systemId, &graphicsRequirements);
+    result = getD3D11GraphicsRequirements(instance, systemId, &graphicsRequirements);
     if (XR_FAILED(result)) {
         printResult("xrGetD3D11GraphicsRequirementsKHR", result);
         xrDestroyInstance(instance);
