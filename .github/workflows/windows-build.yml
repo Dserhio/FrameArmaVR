@@ -18,8 +18,18 @@ jobs:
         run: cmake -S . -B build -A x64 -DCMAKE_TOOLCHAIN_FILE="${{ github.workspace }}/vcpkg/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=x64-windows
       - name: Build
         run: cmake --build build --config Release
-      - name: Upload probe
+      - name: Bundle OpenXR runtime loader
+        shell: pwsh
+        run: |
+          $loader = Get-ChildItem -Path "${{ github.workspace }}\vcpkg\installed\x64-windows\bin" -Filter "openxr_loader.dll" -Recurse | Select-Object -First 1
+          if (-not $loader) {
+            throw "openxr_loader.dll was not found in the vcpkg installation."
+          }
+          Copy-Item $loader.FullName "build\Release\openxr_loader.dll" -Force
+      - name: Upload probe package
         uses: actions/upload-artifact@v4
         with:
           name: FrameArmaVR-Probe-Windows-x64
-          path: build/Release/framearma_probe.exe
+          path: |
+            build/Release/framearma_probe.exe
+            build/Release/openxr_loader.dll
