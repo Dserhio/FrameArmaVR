@@ -122,8 +122,11 @@ static void printPose(const char* handName, XrSpace space, XrSpace baseSpace,
     }
 
     const auto& p = location.pose.position;
+    const auto& q = location.pose.orientation;
     std::cout << handName << " position (m): "
               << p.x << ", " << p.y << ", " << p.z << "\n";
+    std::cout << handName << " orientation quaternion (x,y,z,w): "
+              << q.x << ", " << q.y << ", " << q.z << ", " << q.w << "\n";
 }
 
 int main() {
