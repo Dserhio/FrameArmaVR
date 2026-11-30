@@ -18,6 +18,9 @@
 - Для теста SteamVR должен быть запущен, Steam Frame подключён, а OpenXR runtime выбран в SteamVR.
 - Нажмите Enter в окне программы, чтобы завершить тест.
 
+## Где взять тестовый EXE
+После успешной сборки GitHub Actions прикрепляет архив `FrameArmaVR-Probe-Windows-x64` к запуску workflow **Windows x64 build** во вкладке Actions репозитория. В архиве находится `framearma_probe.exe`. Не запускайте файл, если сборка отмечена как failed.
+
 ## Сборка
 Windows x64, CMake, MSVC C++ Build Tools, OpenXR loader/headers, Direct3D 11 SDK components.
 GitHub Actions собирает бинарник автоматически.
