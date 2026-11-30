@@ -7,7 +7,7 @@
 - проверяет поддержку D3D11 и Steam Frame Controller Interaction Profile;
 - создаёт D3D11-backed OpenXR session;
 - запрашивает позы хвата левого и правого контроллеров через OpenXR Actions;
-- выводит координаты контроллеров относительно локального пространства шлема.
+- выводит координаты и ориентацию (кватернион X/Y/Z/W) левого и правого контроллеров относительно локального пространства шлема, чтобы проверить вращение запястья.
 
 Для Steam Frame программа запрашивает профиль `XR_VALVE_frame_controller_interaction` и использует пути `/user/hand/left/input/grip/pose` и `/user/hand/right/input/grip/pose`. Если расширение не объявлено runtime, используется стандартный OpenXR Simple Controller profile как диагностический fallback.
 
